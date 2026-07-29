@@ -37,9 +37,26 @@ cfg.guid.L1_gain = 2.5;         % L1 distance = gain * airspeed, s
 cfg.guid.L1_min  = 30;          % m
 cfg.guid.L1_max  = 150;         % m
 
+cfg.guid.accept_rad  = 40;      % waypoint capture radius, m
+cfg.guid.loiter_rad  = 150;     % loiter circle radius, m
+cfg.guid.loiter_dir  = +1;      % +1 = clockwise from above
+cfg.guid.k_orbit     = 2.0;     % orbit convergence gain
+cfg.guid.k_psi_orbit = 1.2;     % heading error -> bank gain
+
+%% Autopilot outer loops
+cfg.ap.K_h = 0.35;              % altitude error -> climb rate, 1/s
+
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m
 cfg.mission.psi0 = 0;           % initial heading, rad (due North)
 
+% Waypoints: [North (m), East (m), altitude (m)]
+cfg.mission.waypoints = [ ...
+    1000,    0,  120; ...
+    1800,  800,  120; ...
+    1800, 1800,  150; ...
+     800, 2200,  150; ...
+       0, 1400,  120; ...
+       0,  300,  100];
 end
