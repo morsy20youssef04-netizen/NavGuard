@@ -32,5 +32,14 @@ cfg.ac.R_min = cfg.ac.Va_trim^2 / (cfg.env.g * tan(cfg.ac.phi_max));
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m
 cfg.mission.psi0 = 0;           % initial heading, rad (due North)
+%% Guidance
+cfg.guid.L1_gain = 2.5;         % L1 distance = gain * airspeed, s
+cfg.guid.L1_min  = 30;          % m
+cfg.guid.L1_max  = 150;         % m
+
+%% Mission
+cfg.mission.home = [0; 0];      % local origin, [North; East]
+cfg.mission.alt0 = 100;         % initial altitude, m
+cfg.mission.psi0 = 0;           % initial heading, rad (due North)
 
 end
