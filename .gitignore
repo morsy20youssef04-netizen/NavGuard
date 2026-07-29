@@ -1,0 +1,6 @@
+results/*.png
+results/*.fig
+*.asv
+*.mat
+slprj/
+*.slxc
