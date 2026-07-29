@@ -8,11 +8,15 @@ function cfg = ng_config()
 
 d2r = pi / 180;
 
+%% Environment
 cfg.env.g = 9.80665;            % gravity, m/s^2
 
-cfg.sim.dt    = 0.01;           % integrator step, s  (100 Hz)
-cfg.sim.t_end = 400;            % run length, s
+%% Simulation timing
+cfg.sim.dt         = 0.01;      % integrator step, s  (100 Hz)
+cfg.sim.t_end      = 400;       % run length, s
+cfg.sim.guid_decim = 5;         % guidance every N steps -> 20 Hz
 
+%% Airframe: a generic small fixed-wing UAV
 cfg.ac.Va_trim   = 20;          % nominal airspeed, m/s
 cfg.ac.Va_min    = 12;          % floor, m/s
 cfg.ac.Va_max    = 30;          % m/s
@@ -29,9 +33,7 @@ cfg.ac.q_max     = 30 * d2r;    % pitch rate limit, rad/s
 
 cfg.ac.climb_rate_max = 3.0;    % m/s
 cfg.ac.R_min = cfg.ac.Va_trim^2 / (cfg.env.g * tan(cfg.ac.phi_max));
-cfg.mission.home = [0; 0];      % local origin, [North; East]
-cfg.mission.alt0 = 100;         % initial altitude, m
-cfg.mission.psi0 = 0;           % initial heading, rad (due North)
+
 %% Guidance
 cfg.guid.L1_gain = 2.5;         % L1 distance = gain * airspeed, s
 cfg.guid.L1_min  = 30;          % m
@@ -56,7 +58,8 @@ cfg.mission.waypoints = [ ...
     1000,    0,  120; ...
     1800,  800,  120; ...
     1800, 1800,  150; ...
-     800, 2200,  150; ...
-       0, 1400,  120; ...
-       0,  300,  100];
+    800, 2200,  150; ...
+    0, 1400,  120; ...
+    0,  300,  100];
+
 end
