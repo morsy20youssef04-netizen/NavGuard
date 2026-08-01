@@ -60,8 +60,7 @@ F = zeros(ie.n);
 F(ie.dp,  ie.dv)  =  eye(3);                    % velocity error integrates
 F(ie.dv,  ie.dth) = -skew(R_b2n * f_b);         % tilt leaks gravity
 F(ie.dv,  ie.ba)  = -R_b2n;                     % accel bias corrupts accel
-F(ie.dth, ie.dth) = -skew(w_b);
-F(ie.dth, ie.bg)  = -eye(3);                    % gyro bias corrupts attitude
+F(ie.dth, ie.bg)  = -R_b2n;    % attitude error is defined in NED                    % gyro bias corrupts attitude
 % Bias states are modelled as random walks, so their rows stay zero.
 
 Phi = eye(ie.n) + F*dt + 0.5*(F*dt)^2;
