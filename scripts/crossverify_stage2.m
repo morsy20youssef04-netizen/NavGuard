@@ -23,16 +23,13 @@ fprintf('  done in %.1f s\n', t_m);
 % Mission state lives in a persistent variable inside navguard_step, so it
 % has to be cleared or this run continues where the last one stopped.
 fprintf('Running the Simulink model...\n');
-clear navguard_step
 tic;
-out = sim('navguard_plant');
+log_slx = run_navguard_slx(cfg);
 t_s = toc;
 fprintf('  done in %.1f s\n', t_s);
 
-x_slx = out.x_slx.';        % transpose: Simulink logs rows as time steps,
-% run_navguard stores columns as time steps
+x_slx = log_slx.x;
 x_m   = log.x;
-
 % --- Compare ----------------------------------------------------------
 if size(x_slx, 2) ~= size(x_m, 2)
     error('Sample counts differ: %d vs %d', size(x_slx,2), size(x_m,2));
