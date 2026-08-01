@@ -65,3 +65,26 @@ plot(L.t, tp, 'k:', 'LineWidth', 1.2); hold on;
 plot(L.t, te, 'b-', 'LineWidth', 1.1); grid on;
 xlabel('Time (s)'); ylabel('m'); title('Cross-track error');
 legend({'perfect nav', 'real sensors'});
+% --- Tuning sweep: what does getting Q wrong look like? ---------------
+fprintf('\nQ SCALING SWEEP\n');
+fprintf('  scale    NIS mean   nav RMS   diagnosis\n');
+
+for s = [0.01 0.1 1 10 100]
+    c = ng_config();
+    c.sim.t_end = 150;
+    rng(5);
+    c.ekf.Q_scale = s;
+    Ls = run_navguard_nav(c);
+    ns = Ls.nis(~isnan(Ls.nis));
+
+    if mean(ns) > 6
+        d = 'overconfident';
+    elseif mean(ns) < 1.5
+        d = 'underconfident';
+    else
+        d = 'consistent';
+    end
+
+    fprintf('  %6.2f  %9.2f  %8.2f m   %s\n', ...
+        s, mean(ns), sqrt(mean(Ls.nav_err.^2)), d);
+end

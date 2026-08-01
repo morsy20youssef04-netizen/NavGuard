@@ -88,6 +88,7 @@ cfg.ekf.P0_vel = 1.0;       % m/s
 cfg.ekf.P0_att = 2;         % deg
 cfg.ekf.P0_ba  = 0.015;     % accel bias uncertainty, g (3x the IMU spec)
 cfg.ekf.P0_bg  = 60;        % gyro bias uncertainty, deg/h (3x spec)
+cfg.ekf.Q_scale = 1;        % process noise multiplier, for tuning studies
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m

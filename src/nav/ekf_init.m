@@ -52,7 +52,7 @@ Q(ie.bg,  ie.bg)  = eye(3) * sig_g_rw^2 * dt;
 % spontaneously - it grows because velocity error is integrated into it,
 % and that coupling lives in the state transition matrix, not here.
 
-ekf.Q  = Q;
+ekf.Q  = Q * cfg.ekf.Q_scale;
 ekf.dt = dt;
 
 end
