@@ -40,6 +40,7 @@ meas.sigma = sigma;
 meas.el    = s.el;
 meas.az    = s.az;
 meas.u_ned = s.u_ned;
+meas.sat_pos = s.pos_ned;
 meas.valid = cn0 > cfg.gnss.cn0_track;   % receiver loses lock below this
 meas.n     = n;
 meas.b_clk = gnss.b_clk;                 % truth, for diagnostics only
