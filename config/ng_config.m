@@ -81,6 +81,13 @@ cfg.gnss.clk_drift  = 1e-9;     % clock drift rate, s/s (1-sigma)
 cfg.gnss.clk_rw     = 1e-10;    % clock random walk, s/sqrt(s)
 
 cfg.env.c           = 299792458;    % speed of light, m/s
+%% EKF
+cfg.ekf.rate   = 100;       % Hz, matched to the IMU
+cfg.ekf.P0_pos = 10;        % initial position uncertainty, m
+cfg.ekf.P0_vel = 1.0;       % m/s
+cfg.ekf.P0_att = 2;         % deg
+cfg.ekf.P0_ba  = 0.015;     % accel bias uncertainty, g (3x the IMU spec)
+cfg.ekf.P0_bg  = 60;        % gyro bias uncertainty, deg/h (3x spec)
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m
