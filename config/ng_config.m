@@ -89,6 +89,23 @@ cfg.ekf.P0_att = 2;         % deg
 cfg.ekf.P0_ba  = 0.015;     % accel bias uncertainty, g (3x the IMU spec)
 cfg.ekf.P0_bg  = 60;        % gyro bias uncertainty, deg/h (3x spec)
 cfg.ekf.Q_scale = 1;        % process noise multiplier, for tuning studies
+%% Attack model
+cfg.attack.type    = 'none';    % none | jam | replay | spoof
+cfg.attack.t_start = 150;       % s
+cfg.attack.t_end   = inf;       % s
+
+% Jamming: broadcast noise, C/N0 collapses across every satellite
+cfg.attack.jam_cn0_drop = 20;   % dB
+cfg.attack.jam_ramp     = 5;    % s to reach full strength
+
+% Replay: rebroadcast a delayed copy of the real signals
+cfg.attack.replay_delay = 3.0;  % s
+
+% Smooth spoofing: capture, then pull off slowly
+cfg.attack.spoof_dir     = [1; 1];   % [North; East] direction
+cfg.attack.spoof_rate    = 1.5;      % m/s of drift
+cfg.attack.spoof_accel   = 0;        % m/s^2, if the pull accelerates
+cfg.attack.spoof_capture = 10;       % s to ramp in
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m

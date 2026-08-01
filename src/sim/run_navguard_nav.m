@@ -24,6 +24,7 @@ x       = uav_init_state(cfg);
 mission = mission_init(cfg);
 imu_err = imu_init(cfg);
 gnss    = gnss_init(cfg);
+atk = attack_init(cfg);
 
 % The filter starts aligned. A real system needs an alignment phase; that
 % is out of scope here, and Stage 3.7 showed convergence from a 5 m error
@@ -47,6 +48,10 @@ log.wp_idx    = zeros(1,N);
 log.p_sigma   = zeros(1,N);
 log.nis       = nan(1,N);
 log.gps_ok    = false(1,N);
+log.atk_active = false(1,N);
+log.cn0_min    = nan(1,N);
+log.n_sats     = nan(1,N);
+log.fix_err    = nan(1,N);
 log.b_a       = zeros(3,N);
 log.b_g       = zeros(3,N);
 
@@ -72,8 +77,7 @@ for k = 1:N
     if mod(k-1, gstep) == 0
         p_true = x(ix.pn:ix.pd);
         [m, gnss] = gnss_measure(p_true, gnss, cfg);
-        % [Stage 4 hook] attack injection goes here, on m
-        fix = gnss_leastsq(m, [ekf.p; 0], cfg);
+[m, atk] = attack_apply(m, p_true, (k-1)*dt, atk, cfg);        fix = gnss_leastsq(m, [ekf.p; 0], cfg);
         % [Stage 5 hook] integrity monitor decides whether to use this fix
         if fix.ok
             sr = mean(m.sigma(m.valid));
@@ -83,10 +87,17 @@ for k = 1:N
             [ekf, innov] = ekf_update(ekf, fix.p, R_meas, cfg);
             log.nis(k)    = innov.nis;
             log.gps_ok(k) = true;
+            log.cn0_min(k) = min(m.cn0);
+            log.n_sats(k)  = sum(m.valid);
+            log.fix_err(k) = norm(fix.p - p_true);
+            log.cn0_min(k) = min(m.cn0);
+            log.n_sats(k)  = sum(m.valid);
+            log.fix_err(k) = norm(fix.p - p_true);
         end
     end
 
     log.t(k)         = (k-1)*dt;
+log.atk_active(k) = atk.active;
     log.x(:,k)       = x;
     log.x_est(:,k)   = x_est;
     log.f_b(:,k)     = imu.f_b;
