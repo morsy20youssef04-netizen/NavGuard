@@ -48,6 +48,21 @@ cfg.guid.k_psi_orbit = 1.2;     % heading error -> bank gain
 %% Autopilot outer loops
 cfg.ap.K_h = 0.35;              % altitude error -> climb rate, 1/s
 
+%% IMU error model
+% Industrial-grade MEMS, representative of what a small UAV carries.
+cfg.imu.rate        = 100;      % Hz
+cfg.imu.gyro_arw    = 0.3;      % angle random walk, deg/sqrt(h)
+cfg.imu.gyro_bias0  = 20;       % turn-on bias, deg/h (1-sigma)
+cfg.imu.gyro_brw    = 2.0;      % bias random walk, deg/h/sqrt(h)
+cfg.imu.gyro_sf     = 500e-6;   % scale factor error, 1-sigma
+
+cfg.imu.accel_vrw   = 0.05;     % velocity random walk, m/s/sqrt(h)
+cfg.imu.accel_bias0 = 5e-3;     % turn-on bias, g (1-sigma)
+cfg.imu.accel_brw   = 1e-4;     % bias random walk, g/sqrt(h)
+cfg.imu.accel_sf    = 500e-6;   % scale factor error, 1-sigma
+
+%% Random seed
+cfg.sim.seed = 1;               % fixed for reproducibility
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m
