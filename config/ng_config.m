@@ -68,6 +68,19 @@ cfg.gnss.n_sats     = 10;       % satellites in view
 cfg.gnss.mask_angle = 10;       % elevation mask, deg (below this, blocked)
 cfg.gnss.orbit_alt  = 20200e3;  % GPS orbit altitude, m
 cfg.gnss.R_earth    = 6371e3;   % mean Earth radius, m
+%% GNSS measurement model
+cfg.gnss.rate       = 5;        % fix rate, Hz
+cfg.gnss.sigma_ura  = 2.0;      % ranging error at zenith, m
+cfg.gnss.cn0_zenith = 48;       % C/N0 at zenith, dB-Hz
+cfg.gnss.cn0_slope  = 12;       % C/N0 loss from zenith to horizon, dB
+cfg.gnss.cn0_sigma  = 0.6;      % C/N0 measurement noise, dB
+cfg.gnss.cn0_track  = 30;       % below this, the receiver loses lock
+
+cfg.gnss.clk_bias0  = 1e-6;     % initial clock bias, s (1-sigma)
+cfg.gnss.clk_drift  = 1e-9;     % clock drift rate, s/s (1-sigma)
+cfg.gnss.clk_rw     = 1e-10;    % clock random walk, s/sqrt(s)
+
+cfg.env.c           = 299792458;    % speed of light, m/s
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m
