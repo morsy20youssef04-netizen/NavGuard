@@ -80,7 +80,8 @@ Five detector scores are smoothed, fused into a single confidence, and gated wit
 | 5 | Five-detector integrity monitor, GPS ejection, return-to-home | All three attacks detected; spoof caught in 16 s at 26 m error |
 | 6 | Monte Carlo campaign and ROC curve | 500 trials, Pd 0.917 at Pfa 0.020 |
 
-Each stage has a full explanation in [`docs/`](docs/), written for someone with no background in navigation.
+Detailed design notes for each stage, including the reasoning behind each
+choice and the failure modes found along the way, are available on request.
 
 The [verification report](results/verification_report.md) contains the campaign definition, metrics, and known limits.
 
@@ -177,7 +178,6 @@ src/
   mc/         Monte Carlo campaign, ROC, reporting
 models/       navguard_plant.slx       Simulink plant (built by script)
 scripts/      demos and the self-test suite
-docs/         stage-by-stage explanations
 results/      verification report
 ```
 
