@@ -20,6 +20,11 @@ Measured across **500 Monte Carlo trials** — 300 attacked, 200 clean:
 | Median position error at detection | 44.8 m |
 
 By attack type:
+![Silent hijack vs detect-and-return](results/stage5_response.png)
+
+*Under smooth spoofing: the undefended aircraft (red) is flown off toward the
+attacker's chosen point. The defended aircraft (blue) detects the attack at the
+yellow marker and returns home.*
 
 | Attack | Detection rate |
 |---|---|

@@ -9,7 +9,7 @@ function cfg = scenario_generate(cfg, i, attacked)
 % varying, and the per-type detection rates would then have different
 % confidence intervals for no good reason.
 
-rand('seed', 10000+i);  randn('seed', 10000+i);
+rng(10000+i, 'twister');
 cfg.sim.seed = 10000+i;
 
 if ~attacked
