@@ -106,6 +106,14 @@ cfg.attack.spoof_dir     = [1; 1];   % [North; East] direction
 cfg.attack.spoof_rate    = 1.5;      % m/s of drift
 cfg.attack.spoof_accel   = 0;        % m/s^2, if the pull accelerates
 cfg.attack.spoof_capture = 10;       % s to ramp in
+%% Integrity detectors
+cfg.det.win_cn0   = 40;      % C/N0 baseline window, epochs
+cfg.det.win_innov = 100;     % innovation window, epochs (20 s at 5 Hz)
+cfg.det.k_cn0     = 4.0;     % sigmas of C/N0 drop for full score
+cfg.det.k_clk     = 5.0;     % sigmas of clock rate anomaly
+cfg.det.raim_pfa  = 1e-3;    % RAIM false alarm probability
+cfg.det.nis_pfa   = 1e-3;    % NIS false alarm probability
+cfg.det.k_drift   = 4.0;     % sigmas of innovation bias
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m

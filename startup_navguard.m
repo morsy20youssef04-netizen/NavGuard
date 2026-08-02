@@ -10,6 +10,10 @@ addpath(fullfile(root, 'src', 'sim'));
 addpath(fullfile(root, 'src', 'util'));
 addpath(fullfile(root, 'src', 'plotting'));
 addpath(fullfile(root, 'scripts'));
+addpath(fullfile(root, 'src', 'sensors'));
+addpath(fullfile(root, 'src', 'nav'));
+addpath(fullfile(root, 'src', 'attack'));
+addpath(fullfile(root, 'src', 'integrity'));
 
 fprintf('NavGuard paths added (root: %s)\n', root);
 

@@ -25,7 +25,7 @@ mission = mission_init(cfg);
 imu_err = imu_init(cfg);
 gnss    = gnss_init(cfg);
 atk = attack_init(cfg);
-
+det = detector_init(cfg);
 % The filter starts aligned. A real system needs an alignment phase; that
 % is out of scope here, and Stage 3.7 showed convergence from a 5 m error
 % takes about 50 seconds anyway.
@@ -54,6 +54,8 @@ log.n_sats     = nan(1,N);
 log.fix_err    = nan(1,N);
 log.b_a       = zeros(3,N);
 log.b_g       = zeros(3,N);
+log.det_score = nan(5,N);
+log.det_stat  = nan(5,N);
 
 guid = [];  u = [];
 
@@ -90,6 +92,9 @@ for k = 1:N
             log.cn0_min(k) = min(m.cn0);
             log.n_sats(k)  = sum(m.valid);
             log.fix_err(k) = norm(fix.p - p_true);
+            [det, dsc] = detectors_update(det, m, fix, innov, (k-1)*dt, cfg);
+            log.det_score(:,k) = dsc;
+            log.det_stat(:,k)  = det.stat;
             log.cn0_min(k) = min(m.cn0);
             log.n_sats(k)  = sum(m.valid);
             log.fix_err(k) = norm(fix.p - p_true);
