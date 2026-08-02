@@ -25,22 +25,45 @@ det.k = det.k + 1;
 s  = zeros(5,1);
 st = zeros(5,1);
 
-%% ---- A: C/N0 anomaly ------------------------------------------------
-% Compared against a running baseline rather than a fixed threshold, so the
-% detector adapts to the receiver and the geometry rather than needing to
-% know the nominal C/N0 in advance.
+%% ---- A: signal quality ------------------------------------------------
+% Two features, because either alone is defeated by jamming.
+%
+% Averaging C/N0 over tracked satellites suffers survivorship bias: as a
+% jammer knocks out the weakest satellites, the survivors are the strongest
+% ones, so the average RISES and the detector concludes all is well. That
+% failure was observed directly - the statistic peaked at 3.6 during the
+% ramp and collapsed to 0 once satellites started dropping out.
+%
+% Losing satellites is therefore its own signal. A real receiver knows from
+% the almanac which satellites should be visible.
 cn0_now = mean(meas.cn0(meas.valid));
+n_now   = sum(meas.valid);
 
 if numel(det.cn0_buf) >= 10
-    mu = mean(det.cn0_buf);
-    sd = max(std(det.cn0_buf), 0.2);        % floor: never divide by ~0
-    st(1) = max(0, (mu - cn0_now)/sd);      % one-sided: only a drop matters
+    % Median and a fixed spec sigma, not the sample mean and sd. Using the
+    % sample sd fails badly: as a jammer ramps up, the ramp itself enters
+    % the buffer, sd inflates, and the statistic collapses exactly when it
+    % should be firing.
+    mu   = median(det.cn0_buf);
+    sd   = cfg.gnss.cn0_sigma;
+    st_a = max(0, (mu - cn0_now)/sd);
+
+    n0   = median(det.nsat_buf);
+    st_b = max(0, n0 - n_now) / cfg.det.sat_sigma;
+
+    st(1) = max(st_a, st_b);
     s(1)  = min(1, st(1)/cfg.det.k_cn0);
 end
 
-det.cn0_buf(end+1) = cn0_now;
-if numel(det.cn0_buf) > det.n_cn0
-    det.cn0_buf(1) = [];
+% Only update the baseline while nothing looks wrong. An adaptive baseline
+% that keeps learning during an attack quietly adapts TO the attack.
+if st(1) < 1.0
+    det.cn0_buf(end+1)  = cn0_now;
+    det.nsat_buf(end+1) = n_now;
+    if numel(det.cn0_buf) > det.n_cn0
+        det.cn0_buf(1)  = [];
+        det.nsat_buf(1) = [];
+    end
 end
 
 %% ---- B: clock bias jump ---------------------------------------------

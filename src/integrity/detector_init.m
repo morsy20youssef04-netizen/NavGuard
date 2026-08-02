@@ -8,6 +8,7 @@ det.n_cn0 = cfg.det.win_cn0;
 det.n_inn = cfg.det.win_innov;
 
 det.cn0_buf  = [];
+det.nsat_buf = [];
 det.clk_prev = NaN;
 det.clk_t    = NaN;
 det.inn_buf  = [];

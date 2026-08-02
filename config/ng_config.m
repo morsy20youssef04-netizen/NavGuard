@@ -95,7 +95,7 @@ cfg.attack.t_start = 150;       % s
 cfg.attack.t_end   = inf;       % s
 
 % Jamming: broadcast noise, C/N0 collapses across every satellite
-cfg.attack.jam_cn0_drop = 20;   % dB
+cfg.attack.jam_cn0_drop = 10;   % dB - degrades GPS without denying it
 cfg.attack.jam_ramp     = 5;    % s to reach full strength
 
 % Replay: rebroadcast a delayed copy of the real signals
@@ -114,10 +114,20 @@ cfg.det.k_clk     = 5.0;     % sigmas of clock rate anomaly
 cfg.det.raim_pfa  = 1e-3;    % RAIM false alarm probability
 cfg.det.nis_pfa   = 1e-3;    % NIS false alarm probability
 cfg.det.k_drift   = 4.0;     % sigmas of innovation bias
+cfg.det.sat_sigma = 1.0;     % satellites lost per sigma
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m
 cfg.mission.psi0 = 0;           % initial heading, rad (due North)
+
+%% Detector fusion
+cfg.fuse.tau    = 45.0;              % smoothing time constant, s
+cfg.fuse.w      = [1.0 0.6 0.8 1.0 1.0];   % per-detector weights
+cfg.fuse.corrob = 0.5;               % credit for a second agreeing detector
+cfg.fuse.thr_hi = 0.42;              % raise the alarm above this
+cfg.fuse.thr_lo = 0.25;              % clear it below this
+cfg.fuse.dwell  = 3.0;               % s above thr_hi before alarming
+cfg.fuse.clear  = 5.0;               % s below thr_lo before clearing
 
 % Waypoints: [North (m), East (m), altitude (m)]
 cfg.mission.waypoints = [ ...
