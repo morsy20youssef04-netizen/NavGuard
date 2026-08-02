@@ -27,6 +27,7 @@ gnss    = gnss_init(cfg);
 atk = attack_init(cfg);
 det = detector_init(cfg);
 fus = fusion_init(cfg);
+MODEC = ng_mission_modes();
 % The filter starts aligned. A real system needs an alignment phase; that
 % is out of scope here, and Stage 3.7 showed convergence from a 5 m error
 % takes about 50 seconds anyway.
@@ -65,6 +66,11 @@ guid = [];  u = [];
 for k = 1:N
 
     x_est = ekf_to_state(ekf, cfg);
+    % [Stage 5] loss of integrity: abandon the mission and turn for home.
+    if cfg.resp.enable && fus.alarm && mission.mode ~= MODEC.RTH && mission.mode ~= MODEC.LOITER
+        mission.mode      = MODEC.RTH;
+        mission.leg_start = [x_est(ix.pn); x_est(ix.pe)];
+    end
 
     if mod(k-1, cfg.sim.guid_decim) == 0
         [mission, guid] = mission_manager(x_est, mission, cfg);
@@ -82,9 +88,11 @@ for k = 1:N
     if mod(k-1, gstep) == 0
         p_true = x(ix.pn:ix.pd);
         [m, gnss] = gnss_measure(p_true, gnss, cfg);
-[m, atk] = attack_apply(m, p_true, (k-1)*dt, atk, cfg);        fix = gnss_leastsq(m, [ekf.p; 0], cfg);
-        % [Stage 5 hook] integrity monitor decides whether to use this fix
-        if fix.ok
+[m, atk] = attack_apply(m, p_true, (k-1)*dt, atk, cfg);
+        fix = gnss_leastsq(m, [ekf.p; 0], cfg);
+        use_gps = fix.ok && ~(cfg.resp.enable && fus.alarm);
+        
+        if use_gps
             sr = mean(m.sigma(m.valid));
             R_meas = diag([(fix.dop.HDOP*sr)^2/2, ...
                            (fix.dop.HDOP*sr)^2/2, ...

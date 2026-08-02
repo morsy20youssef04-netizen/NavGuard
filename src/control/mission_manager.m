@@ -52,6 +52,25 @@ switch mission.mode
             guid.h_cmd  = wps(n, 3);
             guid.wp_idx = n;
         end
+    case MODE.RTH
+        % Fly a straight leg back to home, then loiter there. The leg start
+        % was captured at the moment the alarm raised, so the aircraft
+        % turns from wherever it happened to be.
+        H = cfg.mission.home(:);
+        d = norm(H - pos);
+
+        if d < cfg.guid.accept_rad + cfg.resp.rth_rad
+            mission.mode      = MODE.LOITER;
+            mission.orbit_ctr = H;
+            [phi_cmd, track_err] = orbit_guidance(pos, psi, Va, ...
+                H, cfg.resp.rth_rad, cfg.guid.loiter_dir, cfg);
+        else
+            [phi_cmd, track_err] = l1_guidance(pos, psi, Va, ...
+                mission.leg_start, H, cfg);
+        end
+
+        guid.h_cmd  = cfg.resp.rth_alt;
+        guid.wp_idx = 0;
 
     case MODE.LOITER
         [phi_cmd, track_err] = orbit_guidance(pos, psi, Va, ...

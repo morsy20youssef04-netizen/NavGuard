@@ -115,6 +115,11 @@ cfg.det.raim_pfa  = 1e-3;    % RAIM false alarm probability
 cfg.det.nis_pfa   = 1e-3;    % NIS false alarm probability
 cfg.det.k_drift   = 4.0;     % sigmas of innovation bias
 cfg.det.sat_sigma = 1.0;     % satellites lost per sigma
+%% Response to loss of integrity
+cfg.resp.enable    = true;      % eject GPS and return home on alarm
+cfg.resp.rth_alt   = 120;       % return-to-home altitude, m
+cfg.resp.rth_rad   = 120;       % loiter radius once home, m
+cfg.resp.reacquire = false;     % not implemented - see Stage 5 notes
 %% Mission
 cfg.mission.home = [0; 0];      % local origin, [North; East]
 cfg.mission.alt0 = 100;         % initial altitude, m
