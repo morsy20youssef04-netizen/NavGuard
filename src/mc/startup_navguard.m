@@ -14,7 +14,7 @@ addpath(fullfile(root, 'src', 'sensors'));
 addpath(fullfile(root, 'src', 'nav'));
 addpath(fullfile(root, 'src', 'attack'));
 addpath(fullfile(root, 'src', 'integrity'));
-
+addpath(fullfile(root, 'src', 'mc'));
 fprintf('NavGuard paths added (root: %s)\n', root);
 
 end
